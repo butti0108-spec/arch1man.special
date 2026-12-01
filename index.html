@@ -353,6 +353,30 @@
       font-size: 1.05rem;
       text-decoration: none;
     }
+    .price-band {
+      padding: clamp(2.5rem, 6vw, 4rem) 0;
+      background: var(--page-bg);
+      text-align: center;
+    }
+    .price-band h2 {
+      margin: 0 0 1rem;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.35;
+    }
+    .price-band p { margin: 0 0 0.5rem; }
+    .big-cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 1.1rem 3rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
     .site-footer {
       padding: 1.5rem 0 2rem;
       background: var(--chrome-bg);
@@ -404,6 +428,17 @@
       </div>
     </section>
 
+    <section class="price-band" aria-label="料金">
+      <div class="shell">
+        <p class="section-label">料金</p>
+        <h2>ホームページ制作 5,000円（税込）から</h2>
+        <p>型に文章と写真を差し込んで、公開するところまでが5,000円です。</p>
+        <p>見本64件の中から、お好きな型をお選びいただけます。</p>
+        <a class="big-cta" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">5,000円サイトはこちら →</a>
+        <p style="margin-top:1rem; font-size:0.92rem;">公開したあとの修正は1回3,000円。ページの追加は1ページ10,000円です。</p>
+      </div>
+    </section>
+
     <section class="section" aria-label="写真">
       <div class="shell">
         <p class="section-label">写真</p>
@@ -419,7 +454,7 @@
         <p class="section-label">よくある疑問</p>
         <h2>まずは疑ってください。</h2>
         <p class="profile-name">きっかけは、自分の挫折でした。</p>
-        <p class="section-lead">自分でもホームページを作ろうとして、設定の難しさに一度あきらめました。だから、必要な機能だけで、もっと気軽に作れる仕組みを作ろうと思いました。1万円だからこそ、不安になるのは当然です。気になることから、先にお答えします。</p>
+        <p class="section-lead">自分でもホームページを作ろうとして、設定の難しさに一度あきらめました。だから、必要な機能だけで、もっと気軽に作れる仕組みを作ろうと思いました。5,000円だからこそ、不安になるのは当然です。気になることから、先にお答えします。</p>
         <div class="accordion-list">
           <details class="accordion">
             <summary>あとから何か取られない？</summary>
@@ -433,7 +468,7 @@
             <summary>安いぶん、何か削ってる？</summary>
             <div class="accordion-body">
               <ul class="value-list">
-                <li>10万円のホームページを1万円で安売りしているわけではありません。最初から全部入りにせず、必要なものだけ選べる形にしています。1万円で足りる人は、1万円で済む。そんな作り方です。</li>
+                <li>10万円のホームページを5,000円で安売りしているわけではありません。最初から全部入りにせず、必要なものだけ選べる形にしています。まずは5,000円で、公開するところまで。そんな作り方です。</li>
               </ul>
             </div>
           </details>
@@ -477,11 +512,11 @@
             </a>
           </li>
           <li>
-            <a class="work-card" href="samples/index.html">
+            <a class="work-card" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">
               <img class="work-thumb" src="images/card-03.webp" alt="" width="1672" height="1254">
               <div class="work-item-body">
                 <h3>サンプルを見る</h3>
-                <p>名刺型の見本24件から、気になるデザインを見比べられます。</p>
+                <p>見本64件から、気になるデザインを見比べられます。そのまま制作のお申し込みまで進めます。</p>
                 <span class="work-more">詳しく見る →</span>
               </div>
             </a>
@@ -502,7 +537,7 @@
 
     <section class="cta-band" id="cta">
       <div class="shell">
-        <a id="cta-link" href="https://butti0108-spec.github.io/kantan-hp-kobo/index.html">まずは無料で、どこまで作れるか試してみてください。</a>
+        <a id="cta-link" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">まずは5,000円で、どこまで作れるか試してみてください。</a>
       </div>
     </section>
 

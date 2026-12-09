@@ -58,6 +58,8 @@ footer{margin:3rem 0 0;padding:1.2rem 0 2rem;border-top:1px solid var(--line);co
 .mode-card input:checked+span{border-color:var(--accent);background:#fdf1e7;box-shadow:0 0 0 3px rgba(179,84,30,.3)}
 .mode-card input:checked+span b{color:var(--accent)}
 .mode-card input:focus-visible+span{outline:3px solid rgba(179,84,30,.4)}
+.req{display:inline-block;background:#b3541e;color:#fff;font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.opt{display:inline-block;background:#efe9dd;color:var(--muted);font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;-webkit-overflow-scrolling:touch}
 .thumb{flex:0 0 auto;width:104px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit}
 .thumb img{width:100%;height:64px;object-fit:cover;display:block;background:#eee}
@@ -101,6 +103,30 @@ h1,h2,.card-name{text-wrap:balance}
 <input type="text" id="ref-url" placeholder="例：https://example.com/">
 <p class="hint">このURLを参考に、Zoomの面談で形を決めていきます。色や入れたい内容は、このまま下の欄で選べます。</p>
 </div>
+
+<h2>お店の基本情報を教えてください</h2>
+<p class="lead">ホームページとして成り立つために最低限必要な、お客様しか知らない情報です。分かる範囲で書いてください（詳しくはZoomの面談でもお聞きします）。</p>
+<label class="flabel" for="shop-name">店名・屋号<span class="req">必須</span></label>
+<input type="text" id="shop-name" class="hfield" placeholder="例：寿司処 うみかぜ">
+<label class="flabel" for="shop-kind">業種<span class="opt">任意</span></label>
+<input type="text" id="shop-kind" class="hfield" placeholder="例：飲食店、サロン、教室、士業 など">
+<label class="flabel" for="contact-name">ご担当者のお名前<span class="req">必須</span></label>
+<input type="text" id="contact-name" class="hfield" placeholder="例：山田 太郎">
+<p class="hint">ご連絡用です。電話かメール、どちらか一方は必ず書いてください。</p>
+<label class="flabel" for="contact-tel">連絡用の電話番号<span class="req">どちらか必須</span></label>
+<input type="text" id="contact-tel" class="hfield" placeholder="例：090-0000-0000">
+<label class="flabel" for="contact-mail">連絡用のメールアドレス<span class="req">どちらか必須</span></label>
+<input type="text" id="contact-mail" class="hfield" placeholder="例：info@example.com">
+<label class="flabel" for="shop-address">住所<span class="opt">任意</span></label>
+<input type="text" id="shop-address" class="hfield" placeholder="例：神奈川県横浜市○○区○○ 1-2-3">
+<label class="flabel" for="shop-tel">電話番号（ホームページに載せる番号）<span class="opt">任意</span></label>
+<input type="text" id="shop-tel" class="hfield" placeholder="例：045-000-0000">
+<label class="flabel" for="shop-hours">営業時間・定休日<span class="opt">任意</span></label>
+<input type="text" id="shop-hours" class="hfield" placeholder="例：11:00〜19:00／定休日：水曜日">
+<label class="flabel" for="shop-menu">提供するサービス・商品と、その料金<span class="opt">任意</span></label>
+<textarea id="shop-menu" class="hfield" style="min-height:90px" placeholder="例：カット 5,000円／カラー 8,000円 など、主なものだけで大丈夫です"></textarea>
+<label class="flabel" for="shop-access">アクセス（最寄り駅・駐車場など）<span class="opt">任意</span></label>
+<input type="text" id="shop-access" class="hfield" placeholder="例：○○駅から徒歩5分／駐車場あり（2台）">
 
 <h2 id="samples">① 見本を選ぶ</h2>
 <p class="lead">全67件の見本です。上のサムネイルから選ぶと、下に大きく表示されます。気に入った型は「これにする」を押してください。</p>
@@ -281,11 +307,22 @@ h1,h2,.card-name{text-wrap:balance}
     var firstLine = mode === "url"
       ? "① 参考にしたいサイト：" + (refUrl || "（まだ入力されていません）")
       : "① 選んだ見本：" + (pickedName || "（まだ選んでいません）");
+    function fv(id){ return document.getElementById(id).value.trim() || "（未入力）"; }
+    var contactLine = "ご担当者：" + fv('contact-name') + "（電話：" + fv('contact-tel') + "／メール：" + fv('contact-mail') + "）";
     var lines = ["【お任せ制作のご相談】",
       firstLine,
       "色のパターン：" + color,
-      "② 入れたい内容：" + (content || "（面談で相談します）"),
-      "③ 写真を入れたい場所：" + (photo || "（面談で相談します）")];
+      "② お店の基本情報：",
+      "店名・屋号：" + fv('shop-name'),
+      "業種：" + fv('shop-kind'),
+      contactLine,
+      "住所：" + fv('shop-address'),
+      "電話番号（掲載用）：" + fv('shop-tel'),
+      "営業時間・定休日：" + fv('shop-hours'),
+      "サービス・商品と料金：" + fv('shop-menu'),
+      "アクセス：" + fv('shop-access'),
+      "③ 写真を入れたい場所：" + (photo || "（面談で相談します）"),
+      "④ 入れたい内容：" + (content || "（面談で相談します）")];
     return lines.join("\n");
   }
   function refresh(){
@@ -320,6 +357,7 @@ h1,h2,.card-name{text-wrap:balance}
     refresh();
   });
   document.getElementById('ref-url').addEventListener('input', refresh);
+  document.querySelectorAll('.hfield').forEach(function(el){ el.addEventListener('input', refresh); });
   document.getElementById('color-chips').addEventListener('change', refresh);
   document.getElementById('content-note').addEventListener('input', refresh);
   document.getElementById('photo-place').addEventListener('input', refresh);

@@ -332,33 +332,38 @@
       display: grid;
       gap: 0.75rem;
     }
-    .omakase-steps { counter-reset: step; }
     .omakase-steps li {
-      counter-increment: step;
-      position: relative;
       background: var(--card-bg);
       border: 1px solid rgba(17, 17, 17, 0.12);
       border-radius: 0.6rem;
-      padding: 1rem 1.25rem 1rem 3.5rem;
-      line-height: 1.7;
+      padding: 1.1rem 1.25rem;
+      line-height: 1.8;
+      font-size: 1.02rem;
     }
-    .omakase-steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 50%;
-      background: var(--accent);
+    .step-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.35em;
+      margin-right: 0.45em;
+      vertical-align: -0.08em;
+    }
+    .price-line { margin: 2rem 0 0.75rem; }
+    .line-btn {
+      display: inline-block;
+      background: #06C755;
       color: #fff;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: clamp(1rem, 4.6vw, 1.15rem);
+      line-height: 1.4;
+      padding: 16px clamp(20px, 6vw, 38px);
+      white-space: nowrap;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(6, 199, 85, 0.35);
     }
-    .price-line { font-weight: 700; font-size: 1.05rem; }
+    .price-note { color: var(--body-muted); font-size: 0.95rem; }
+    .price-self p, .price-after p { margin: 0 0 1rem; line-height: 1.9; }
+    .price-self p:last-child, .price-after p:last-child { margin-bottom: 0; }
     .price-after {
       margin: 3rem auto 0;
       max-width: 42rem;
@@ -470,27 +475,12 @@
       <div class="shell">
         <p class="section-label">料金</p>
         <h2>ホームページ制作は5,000円から。選んで、お任せで、2万円（税込）です</h2>
-        <p><a href="https://webkobo.ai-shin-ka.com/">アーチデザイン工房のホームページ制作</a></p>
         <p>進め方は、次の3つです。作業は、こちらで引き受けます。</p>
         <ol class="omakase-steps">
-          <li>参考にしたいホームページのURLや、こちらのサンプルから、ご希望の見本をご指定ください。</li>
-          <li>Zoomの面談で、どのようなサイトにされたいか、お客様のお言葉でお聞かせください。公開に必要な画像やデータもお送りください。</li>
-          <li>公開までは、修正回数無制限・無料でお直しいたします。</li>
+          <li><span class="step-num">①</span>参考にしたいホームページのURLや、こちらのサンプルから、ご希望の見本をご指定ください。</li>
+          <li><span class="step-num">②</span>Zoomの面談で、どのようなサイトにされたいか、お客様のお言葉でお聞かせください。公開に必要な画像やデータもお送りください。</li>
+          <li><span class="step-num">③</span>公開までは、修正回数無制限・無料でお直しいたします。</li>
         </ol>
-        <p class="price-line">まずは、こちらの<a href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINE</a>からお問い合わせください。</p>
-        <p>ご入金の確認後に制作を始めます。</p>
-        <div class="price-self">
-          <h3>5,000円のプランもあります</h3>
-          <p>ご用意したテンプレートの中から色のパターンを選択し、画像と文字を変更して公開する場合は、5,000円（税込）で承ることもできます。2万円プランとの違いは、作業をこちらで引き受けるかどうかです。</p>
-          <p>サポート付きは10,000円です。サポートには、ビデオ通話1時間と、公開するまで何度でも修正できることが含まれます。</p>
-          <p>ご自身で作る場合のレイアウト変更は、10,000円から承ります。</p>
-          <p>公開したあとの修正は1回3,000円。ページの追加は1ページ10,000円です。</p>
-        </div>
-        <div class="price-after">
-          <h3>完成した後の直し方</h3>
-          <p>完成した時に、都度お支払いいただく形と、ご自身で修正できる形と、どちらがよろしいかお聞きします。都度でしたら1回につき3,000円、ご自身で全て修正できる仕組みを付けるとプラス30,000円（2万円プランと合わせて50,000円）になります。もし今後10回以上修正されることがあるなら、直し放題の方がいいと思います。都度お支払いいただく形を選ばれた場合も、後から追加30,000円で、ご自身で修正できるようにできます。ご連絡いただければ追加を承り、ご連絡がなければ、修正のたびに3,000円で承ります。</p>
-        </div>
-        <a class="big-cta" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">見本を見る →</a>
         <div class="tell-template">
           <h3>お任せの伝え方</h3>
           <p>ご相談のときは、次の文面をそのまま写して、公式LINEでお送りいただけます。</p>
@@ -501,6 +491,22 @@
           <button class="copy-btn" type="button" id="tell-copy-btn">文面をコピーする</button>
           <p class="tell-status" id="tell-status" aria-live="polite"></p>
         </div>
+        <p class="price-line"><a class="line-btn" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEからお問い合わせください</a></p>
+        <p class="price-note">ご入金の確認後に制作を始めます。</p>
+        <div class="price-self">
+          <h3>5,000円のプランもあります</h3>
+          <p>ご用意したテンプレートの中から色のパターンを選択し、画像と文字を変更して公開する場合は、5,000円（税込）で承ることもできます。2万円プランとの違いは、作業をこちらで引き受けるかどうかです。</p>
+          <p>サポート付きは10,000円です。サポートには、ビデオ通話1時間と、公開するまで何度でも修正できることが含まれます。</p>
+          <p>ご自身で作る場合のレイアウト変更は、10,000円から承ります。</p>
+          <p>公開したあとの修正は1回3,000円。ページの追加は1ページ10,000円です。</p>
+        </div>
+        <div class="price-after">
+          <h3>完成した後の直し方</h3>
+          <p>完成した時に、都度お支払いいただく形と、ご自身で修正できる形と、どちらがよろしいかお聞きします。</p>
+          <p>都度でしたら1回につき3,000円、ご自身で全て修正できる仕組みを付けるとプラス30,000円（2万円プランと合わせて50,000円）になります。もし今後10回以上修正されることがあるなら、直し放題の方がいいと思います。</p>
+          <p>都度お支払いいただく形を選ばれた場合も、後から追加30,000円で、ご自身で修正できるようにできます。ご連絡いただければ追加を承り、ご連絡がなければ、修正のたびに3,000円で承ります。</p>
+        </div>
+        <a class="big-cta" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">見本を見る →</a>
       </div>
     </section>
 

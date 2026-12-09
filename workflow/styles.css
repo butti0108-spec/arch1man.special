@@ -8,3 +8,6 @@
 @media(max-width:360px){.workflow{padding-inline:16px}.hero h1{font-size:27px}}
 @media print{.closing{min-height:0;display:block;padding:32px 24px}.actions{display:none}.workflow-step{break-inside:avoid;padding:32px 0}.hero{padding:20px}.brand{margin-bottom:15px}}
 .scene-image{position:relative}.edit-selection{position:absolute;left:51%;top:26%;width:14%;height:8%;border:1px dashed #59754f;transform:rotate(-3deg);pointer-events:none}.edit-cursor{position:absolute;width:22px;height:26px;left:63%;top:32%;pointer-events:none}
+
+/* ===== ボタン統一 2026-12-09（意味→形・全サイト共通値）: 第1ボタン=公式LINE相談 緑地#06C755・白文字・17px・高さ56px・角丸999px / 第2ボタン=見本・作例等の誘導 白地・基調色枠2px・16px・高さ52px・角丸999px / 補助リンク=16px・タップ高さ44px以上 ===== */
+.button{font-size:16px}

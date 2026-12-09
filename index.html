@@ -504,17 +504,12 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
           <li><span class="step-num">②</span>Zoomの面談で、どのようなサイトにされたいか、お客様のお言葉でお聞かせください。公開に必要な画像やデータもお送りください。</li>
           <li><span class="step-num">③</span>公開までは、<span class="hl">修正回数無制限・無料</span>でお直しいたします。</li>
         </ol>
+        <p><a class="big-cta" href="omakase.html#samples">見本を見る →</a></p>
         <div class="tell-template">
           <h3>お任せの伝え方</h3>
-          <p>ご相談のときは、次の文面をそのまま写して、公式LINEでお送りいただけます。</p>
-          <pre class="tell-copy" id="tell-copy">【お任せ制作のご相談】
-① 選んだ見本：
-② 入れたい内容：
-③ 写真を入れたい場所：</pre>
-          <button class="copy-btn" type="button" id="tell-copy-btn">文面をコピーする</button>
-          <p class="tell-status" id="tell-status" aria-live="polite"></p>
+          <p>見本と色を選んで、入れたい内容を書く、ヒアリング画面をご用意しました。決めた内容は、そのまま公式LINEやメールで工房へ送れます。</p>
+          <p><a class="big-cta" href="omakase.html">2万円プランはこちら →</a></p>
         </div>
-        <p class="price-line"><a class="line-btn" href="https://line.me/R/ti/p/@799qinao" target="_blank" rel="noopener">公式LINEからお問い合わせください</a></p>
         <p class="price-note">ご入金の確認後に制作を始めます。</p>
         <div class="price-self">
           <h3>5,000円のプランもあります</h3>
@@ -536,7 +531,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
           </ul>
           <p class="plist-note">ご自身で修正できる仕組みを付けると、2万円プランと合わせて50,000円になります。都度お支払いいただく形を選ばれた場合も、<strong>後から追加30,000円で</strong>、ご自身で修正できるようにできます。ご連絡いただければ追加を承り、ご連絡がなければ、修正のたびに3,000円で承ります。もし今後10回以上修正されることがあるなら、直し放題の方がいいと思います。</p>
         </div>
-        <a class="big-cta" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">見本を見る →</a>
+        <a class="big-cta" href="omakase.html">見本を見る →</a>
       </div>
     </section>
 
@@ -635,7 +630,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
             </a>
           </li>
           <li>
-            <a class="work-card" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">
+            <a class="work-card" href="omakase.html">
               <img class="work-thumb" src="images/card-03.webp" alt="" width="1672" height="1254">
               <div class="work-item-body">
                 <h3>サンプルを見る</h3>
@@ -660,7 +655,7 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
 
     <section class="cta-band" id="cta">
       <div class="shell">
-        <a id="cta-link" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">まずは見本から、お好きな型を選んでみてください。</a>
+        <a id="cta-link" href="omakase.html">まずは見本から、お好きな型を選んでみてください。</a>
       </div>
     </section>
 
@@ -676,29 +671,6 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
       <p>© かんたんホームページ工房 ｜ <a href="about.html">事業者情報</a></p>
     </div>
   </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById('tell-copy-btn');
-      var status = document.getElementById('tell-status');
-      if (!btn || !status) return;
-      btn.addEventListener('click', function () {
-        var text = document.getElementById('tell-copy').textContent;
-        function done() { status.textContent = 'コピーしました。公式LINEのご相談で、そのままお送りいただけます。'; }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); done(); }
-          catch (e) { status.textContent = '文面を選んで、コピーしてお使いください。'; }
-          document.body.removeChild(ta);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, fallback);
-        } else { fallback(); }
-      });
-    })();
-  </script>
 
 <!-- to-top-button -->
 <button id="toTopBtn" type="button" aria-label="ページの先頭へ戻る">&#8593;</button>

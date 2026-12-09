@@ -66,7 +66,7 @@ footer{margin:3rem 0 0;padding:1.2rem 0 2rem;border-top:1px solid var(--line);co
 .thumb span{display:block;font-size:.72rem;font-weight:700;padding:4px 6px;line-height:1.35;color:var(--ink)}
 .thumb.viewing{border-color:#26221d}
 .thumb.picked{border-color:var(--accent);box-shadow:0 0 0 3px rgba(179,84,30,.3)}
-.viewer{background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.viewer{background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden;touch-action:pan-y}
 .viewer-imgwrap{display:block}
 .viewer-imgwrap img{width:100%;height:300px;object-fit:cover;display:block;background:#eee}
 .viewer-body{padding:.8rem .9rem 1rem}
@@ -287,8 +287,39 @@ h1,h2,.card-name{text-wrap:balance}
     vFeat.textContent = t.getAttribute('data-feat') || "";
     vCount.textContent = (curIdx + 1) + " / " + thumbs.length;
     thumbs.forEach(function(x, j){ x.classList.toggle('viewing', j === curIdx); });
-    if (t.scrollIntoView) t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+    // サムネイル帯の中だけを横スクロールする（ページの縦位置は絶対に動かさない）
+    var strip = document.getElementById('sample-thumbs');
+    if (strip){
+      var sr = strip.getBoundingClientRect();
+      var tr = t.getBoundingClientRect();
+      strip.scrollLeft += (tr.left + tr.width / 2) - (sr.left + sr.width / 2);
+    }
+    loadFull(t);
     syncPickBtn();
+  }
+  // 大きい表示には、見本ページで使われている実画像（本来の解像度）を読み込む。
+  // サムネイルは仮表示にだけ使い、取得できたら差し替える。失敗したらサムネイルのまま。
+  var fullCache = {};
+  function loadFull(t){
+    var num = t.getAttribute('data-num');
+    var url = t.getAttribute('data-url');
+    if (!num || !url) return;
+    if (fullCache[num]){ if (thumbs[curIdx] === t) vImg.src = fullCache[num]; return; }
+    fetch(url).then(function(r){ return r.text(); }).then(function(txt){
+      var srcs = txt.match(/data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+/g) || [];
+      if (!srcs.length) return;
+      var idx = 0;
+      (function probe(){
+        if (idx >= Math.min(srcs.length, 4)) { fullCache[num] = srcs[0]; if (thumbs[curIdx] === t) vImg.src = srcs[0]; return; }
+        var probeImg = new Image();
+        probeImg.onload = function(){
+          if (probeImg.naturalWidth >= 600){ fullCache[num] = srcs[idx]; if (thumbs[curIdx] === t) vImg.src = srcs[idx]; }
+          else { idx++; probe(); }
+        };
+        probeImg.onerror = function(){ idx++; probe(); };
+        probeImg.src = srcs[idx];
+      })();
+    }).catch(function(){ /* 取得できない時はサムネイル表示のまま */ });
   }
   function confirmThumb(t){
     pickedNum = t.getAttribute('data-num');
@@ -336,18 +367,25 @@ h1,h2,.card-name{text-wrap:balance}
   vPick.addEventListener('click', function(){ if (thumbs[curIdx]) confirmThumb(thumbs[curIdx]); });
   document.getElementById('viewer-prev').addEventListener('click', function(){ show(curIdx - 1); });
   document.getElementById('viewer-next').addEventListener('click', function(){ show(curIdx + 1); });
-  var swipeX = null;
+  // 横スワイプは「大きい表示」の上だけで、はっきり横方向の時だけ切り替える。
+  // 縦方向が大きい動きはページのスクロールなので、絶対に横取りしない。
+  var swipeX = null, swipeY = null;
   var viewerEl = document.getElementById('sample-viewer');
-  viewerEl.addEventListener('touchstart', function(e){ swipeX = e.changedTouches[0].clientX; }, {passive:true});
+  viewerEl.addEventListener('touchstart', function(e){
+    swipeX = e.changedTouches[0].clientX;
+    swipeY = e.changedTouches[0].clientY;
+  }, {passive:true});
+  viewerEl.addEventListener('touchcancel', function(){ swipeX = null; swipeY = null; }, {passive:true});
   viewerEl.addEventListener('touchend', function(e){
-    if (swipeX === null) return;
+    if (swipeX === null || swipeY === null) return;
     var dx = e.changedTouches[0].clientX - swipeX;
-    swipeX = null;
-    if (Math.abs(dx) < 40) return;
+    var dy = e.changedTouches[0].clientY - swipeY;
+    swipeX = null; swipeY = null;
+    if (Math.abs(dx) < 48) return;                    // 横の移動が小さい時は切り替えない
+    if (Math.abs(dx) < Math.abs(dy) * 1.5) return;    // 縦の方が大きい時はスクロール優先
     if (e.target.closest('button')) return;
-    e.preventDefault();
     show(curIdx + (dx < 0 ? 1 : -1));
-  }, {passive:false});
+  }, {passive:true});
   show(0);
   document.getElementById('mode-cards').addEventListener('change', function(){
     var modeEl = document.querySelector('input[name="start-mode"]:checked');

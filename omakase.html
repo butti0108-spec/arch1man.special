@@ -49,6 +49,15 @@ textarea{min-height:120px}
 .btn-sub{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:#fff;color:var(--accent);border:2px solid var(--accent);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
 .status{min-height:1.4em;font-size:.9rem;color:var(--accent);margin:.5rem 0 0}
 footer{margin:3rem 0 0;padding:1.2rem 0 2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.mode-cards{grid-template-columns:1fr}}
+.mode-card input{position:absolute;opacity:0}
+.mode-card span{display:block;border:2px solid var(--line);border-radius:12px;background:#fff;padding:.8rem .9rem;cursor:pointer;min-height:44px}
+.mode-card span b{display:block;font-size:1.02rem;margin-bottom:.15rem}
+.mode-card span small{display:block;color:var(--muted);font-size:.85rem;line-height:1.5}
+.mode-card input:checked+span{border-color:var(--accent);background:#fdf1e7;box-shadow:0 0 0 3px rgba(179,84,30,.3)}
+.mode-card input:checked+span b{color:var(--accent)}
+.mode-card input:focus-visible+span{outline:3px solid rgba(179,84,30,.4)}
 .thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;-webkit-overflow-scrolling:touch}
 .thumb{flex:0 0 auto;width:104px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit}
 .thumb img{width:100%;height:64px;object-fit:cover;display:block;background:#eee}
@@ -81,6 +90,17 @@ h1,h2,.card-name{text-wrap:balance}
 <li><b>③ 決めた内容を送る</b><br>下のボタンから、公式LINEまたはメールで工房へ送れます。</li>
 </ol>
 <p class="status" id="carry-note" style="display:none" aria-live="polite"></p>
+
+<h2>はじめに：どちらか選んでください</h2>
+<div class="mode-cards" id="mode-cards">
+<label class="mode-card"><input type="radio" name="start-mode" value="sample" checked><span><b>こちらの見本から選ぶ</b><small>下のギャラリーで、気に入った型を選んでください。</small></span></label>
+<label class="mode-card"><input type="radio" name="start-mode" value="url"><span><b>参考にしたいサイトがある</b><small>参考になるサイトのURLを貼ってください。見本選びは不要です。</small></span></label>
+</div>
+<div id="ref-url-wrap" style="display:none">
+<label class="flabel" for="ref-url">参考にしたいサイトのURL</label>
+<input type="text" id="ref-url" placeholder="例：https://example.com/">
+<p class="hint">このURLを参考に、Zoomの面談で形を決めていきます。色や入れたい内容は、このまま下の欄で選べます。</p>
+</div>
 
 <h2 id="samples">① 見本を選ぶ</h2>
 <p class="lead">全67件の見本です。上のサムネイルから選ぶと、下に大きく表示されます。気に入った型は「これにする」を押してください。</p>
@@ -255,8 +275,14 @@ h1,h2,.card-name{text-wrap:balance}
     var color = (document.querySelector('input[name="color"]:checked')||{}).value || "見本の色";
     var content = document.getElementById('content-note').value.trim();
     var photo = document.getElementById('photo-place').value.trim();
+    var modeEl = document.querySelector('input[name="start-mode"]:checked');
+    var mode = modeEl ? modeEl.value : "sample";
+    var refUrl = document.getElementById('ref-url').value.trim();
+    var firstLine = mode === "url"
+      ? "① 参考にしたいサイト：" + (refUrl || "（まだ入力されていません）")
+      : "① 選んだ見本：" + (pickedName || "（まだ選んでいません）");
     var lines = ["【お任せ制作のご相談】",
-      "① 選んだ見本：" + (pickedName || "（まだ選んでいません）"),
+      firstLine,
       "色のパターン：" + color,
       "② 入れたい内容：" + (content || "（面談で相談します）"),
       "③ 写真を入れたい場所：" + (photo || "（面談で相談します）")];
@@ -285,6 +311,15 @@ h1,h2,.card-name{text-wrap:balance}
     show(curIdx + (dx < 0 ? 1 : -1));
   }, {passive:false});
   show(0);
+  document.getElementById('mode-cards').addEventListener('change', function(){
+    var modeEl = document.querySelector('input[name="start-mode"]:checked');
+    var mode = modeEl ? modeEl.value : "sample";
+    document.getElementById('ref-url-wrap').style.display = mode === "url" ? "" : "none";
+    if (mode === "url"){ document.getElementById('ref-url').focus(); }
+    else { document.getElementById('samples').scrollIntoView({behavior:'smooth', block:'start'}); }
+    refresh();
+  });
+  document.getElementById('ref-url').addEventListener('input', refresh);
   document.getElementById('color-chips').addEventListener('change', refresh);
   document.getElementById('content-note').addEventListener('input', refresh);
   document.getElementById('photo-place').addEventListener('input', refresh);

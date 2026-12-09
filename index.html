@@ -416,6 +416,13 @@
       padding-top: 2rem;
     }
     .price-self h3 { margin: 0 0 0.85rem; font-size: 1.25rem; text-align: center; }
+    /* price-list 2026-12-09: 項目名―金額の一行リスト */
+    .plist { list-style: none; margin: 0; padding: 0; }
+    .plist li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem 1.25rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(17, 17, 17, 0.1); }
+    .plist li:last-child { border-bottom: 0; }
+    .plist .pname { font-weight: 600; line-height: 1.6; text-align: left; word-break: auto-phrase; }
+    .plist .pprice { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .plist-note { color: var(--body-muted); font-size: 0.95rem; line-height: 1.85; margin: 0.9rem 0 0; text-align: left; }
     .price-band {
       padding: clamp(2.5rem, 6vw, 4rem) 0;
       background: var(--page-bg);
@@ -511,16 +518,23 @@ p,li,td,th,dd,dt,figcaption,label{word-break:auto-phrase}
         <p class="price-note">ご入金の確認後に制作を始めます。</p>
         <div class="price-self">
           <h3>5,000円のプランもあります</h3>
-          <p>ご用意したテンプレートの中から色のパターンを選択し、画像と文字を変更して公開する場合は、<strong>5,000円（税込）</strong>で承ることもできます。2万円プランとの違いは、<strong>作業をこちらで引き受けるかどうか</strong>です。</p>
-          <p>サポート付きは<strong>10,000円</strong>です。サポートには、ビデオ通話1時間と、<strong>公開するまで何度でも修正できる</strong>ことが含まれます。</p>
-          <p>ご自身で作る場合のレイアウト変更は、<strong>10,000円から</strong>承ります。</p>
-          <p>公開したあとの修正は<strong>1回3,000円</strong>。ページの追加は<strong>1ページ10,000円</strong>です。</p>
+          <ul class="plist">
+            <li><span class="pname">ご自身で作るプラン</span><span class="pprice">5,000円（税込）</span></li>
+            <li><span class="pname">サポート付き</span><span class="pprice">10,000円</span></li>
+            <li><span class="pname">レイアウト変更（ご自身で作る場合）</span><span class="pprice">10,000円から</span></li>
+            <li><span class="pname">公開したあとの修正</span><span class="pprice">1回 3,000円</span></li>
+            <li><span class="pname">ページの追加</span><span class="pprice">1ページ 10,000円</span></li>
+          </ul>
+          <p class="plist-note">ご自身で作るプランは、ご用意したテンプレートの中から色のパターンを選択し、画像と文字を変更して公開する形です。2万円プランとの違いは、<strong>作業をこちらで引き受けるかどうか</strong>です。サポート付きには、ビデオ通話1時間と、<strong>公開するまで何度でも修正できる</strong>ことが含まれます。</p>
         </div>
         <div class="price-after">
           <h3>完成した後の直し方</h3>
           <p>完成した時に、都度お支払いいただく形と、ご自身で修正できる形と、どちらがよろしいかお聞きします。</p>
-          <p>都度でしたら<strong>1回につき3,000円</strong>、ご自身で全て修正できる仕組みを付けると<strong>プラス30,000円（2万円プランと合わせて50,000円）</strong>になります。もし今後10回以上修正されることがあるなら、直し放題の方がいいと思います。</p>
-          <p>都度お支払いいただく形を選ばれた場合も、<strong>後から追加30,000円で</strong>、ご自身で修正できるようにできます。ご連絡いただければ追加を承り、ご連絡がなければ、修正のたびに3,000円で承ります。</p>
+          <ul class="plist">
+            <li><span class="pname">工房へ修正を依頼（都度払い）</span><span class="pprice">1回 3,000円</span></li>
+            <li><span class="pname">ご自身で修正できる仕組みの追加</span><span class="pprice">プラス30,000円</span></li>
+          </ul>
+          <p class="plist-note">ご自身で修正できる仕組みを付けると、2万円プランと合わせて50,000円になります。都度お支払いいただく形を選ばれた場合も、<strong>後から追加30,000円で</strong>、ご自身で修正できるようにできます。ご連絡いただければ追加を承り、ご連絡がなければ、修正のたびに3,000円で承ります。もし今後10回以上修正されることがあるなら、直し放題の方がいいと思います。</p>
         </div>
         <a class="big-cta" href="https://butti0108-spec.github.io/kantan-hp-kobo/samples/index.html">見本を見る →</a>
       </div>

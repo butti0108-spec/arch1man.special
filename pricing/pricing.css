@@ -22,3 +22,19 @@
 
 /* phrase-break 2026-12-09 */
 h1,h2,h3,h4,button,.btn{word-break:auto-phrase;text-wrap:balance}
+
+/* price-list 2026-12-09: 項目名―金額の一行リスト。金額は右寄せで縦に揃える */
+.plist{list-style:none;margin:0;padding:6px 26px 12px}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 22px;padding:13px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist .pname{font-weight:650;line-height:1.6;word-break:auto-phrase}
+.plist .pname .psub{display:block;font-weight:400;font-size:14px;color:var(--muted);line-height:1.7;margin-top:2px}
+.plist .pprice{font-weight:700;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-size:19px;line-height:1.5}
+.pnotes{padding:6px 26px 22px}
+.pnotes p{margin:0 0 10px;font-size:15px;line-height:1.9;color:var(--muted)}
+.pnotes p:last-child{margin-bottom:0}
+.pnotes .pnotes-title{font-weight:650;color:var(--ink);margin:16px 0 4px}
+.pnotes .pnotes-title:first-child{margin-top:0}
+.pnotes .price-more{margin:0 0 10px}
+.quote-note p+p{margin-top:10px}
+@media(max-width:760px){.plist{padding:4px 20px 10px}.plist .pprice{font-size:18px}.pnotes{padding:4px 20px 18px}}

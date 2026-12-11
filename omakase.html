@@ -112,7 +112,7 @@ main p{line-height:1.9}
 <p class="hint">このURLを参考に、Zoomの面談で形を決めていきます。色や入れたい内容は、このまま下の欄で選べます。</p>
 </div>
 
-<h2>お店の基本情報を教えてください</h2>
+<h2 id="shop-info">お店の基本情報を教えてください</h2>
 <p class="lead">ホームページとして成り立つために最低限必要な、お客様しか知らない情報です。分かる範囲で書いてください（詳しくはZoomの面談でもお聞きします）。</p>
 <label class="flabel" for="shop-name">店名・屋号<span class="req">必須</span></label>
 <input type="text" id="shop-name" class="hfield" placeholder="例：寿司処 うみかぜ">
@@ -456,6 +456,8 @@ main p{line-height:1.9}
     var cn = document.getElementById('carry-note');
     cn.style.display = '';
     cn.textContent = '見本ページで選んだ内容を引き継ぎました。このまま②・③を書いて送れます。色を変えたい時は、もう一度見本ページを開いて選び直してください。';
+    var si = document.getElementById('shop-info');
+    if (si) si.scrollIntoView({block:'start'});
   }
   refresh();
 })();
